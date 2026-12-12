@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد فحص | APEX AUTO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Chakra+Petch:wght@600;700&display=swap');
+        :root {
+            --bg-obsidian: #101216;
+            --bg-panel: #171a20;
+            --border-steel: #2c323e;
+            --accent-orange: #ff6b1a;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-obsidian);
+            color: #f4f5f7;
+            background-image: linear-gradient(180deg, rgba(255, 107, 26, 0.05) 0%, rgba(16, 18, 22, 0) 30%);
+        }
+        .apex-display { font-family: 'Chakra Petch', 'Cairo', sans-serif; letter-spacing: 0.05em; }
+        .apex-gradient-btn {
+            background: linear-gradient(135deg, #ff7a2e 0%, #e65100 100%);
+            color: #ffffff;
+            box-shadow: 0 10px 25px -6px rgba(255, 107, 26, 0.4);
+            transition: all 0.25s ease;
+        }
+        .apex-gradient-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+        .apex-panel { background: linear-gradient(165deg, #1a1e26 0%, #13161c 100%); border: 1px solid var(--border-steel); }
+        .apex-field {
+            background-color: #101318;
+            border: 1px solid #2a303c;
+            color: #ffffff;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .apex-field:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 3px rgba(255, 107, 26, 0.14);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <header class="sticky top-0 z-50 bg-[#101216]/90 backdrop-blur-xl border-b border-[#262b35]">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl apex-gradient-btn flex items-center justify-center text-white text-lg font-black">
+                    <i class="fa-solid fa-gauge-high"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-lg font-black apex-display text-white">APEX <span class="text-[#ff6b1a]">AUTO</span></span>
+                    <span class="block text-[11px] text-[#9aa2b1]">حجز موعد الفحص</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-4 text-xs font-bold">
+                <a href="index.html" class="text-[#cbd5e1] hover:text-[#ff7a2e] transition">الرئيسية</a>
+                <a href="report.html" class="text-[#cbd5e1] hover:text-[#ff7a2e] transition">استعلام التقرير</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 flex-grow w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+            <!-- العمود الجانبي للتوجيه -->
+            <aside class="lg:col-span-4 apex-panel rounded-3xl p-6 space-y-5">
+                <div class="space-y-1.5 border-b border-[#282e3b] pb-4">
+                    <span class="text-xs font-bold text-[#ff7a2e]">تنسيق الزيارة</span>
+                    <h2 class="text-xl font-black text-white">احجز موعدك بسهولة</h2>
+                    <p class="text-xs text-[#9aa2b1] leading-relaxed">اختر الباقة والتاريخ والوقت المناسب، وسيتم تسجيل حجزك وتجهيز رسالة التأكيد مباشرة.</p>
+                </div>
+
+                <div class="space-y-3 text-xs">
+                    <div class="flex items-start gap-3 bg-[#11141a] p-3.5 rounded-2xl border border-[#252b37]">
+                        <i class="fa-solid fa-clock text-[#ff6b1a] mt-0.5"></i>
+                        <div>
+                            <div class="font-bold text-white">التزام بالوقت</div>
+                            <div class="text-[#8d96a5] mt-0.5">فترات صباحية ومسائية منظمة لتقليل وقت الانتظار.</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 bg-[#11141a] p-3.5 rounded-2xl border border-[#252b37]">
+                        <i class="fa-solid fa-clipboard-check text-[#ff6b1a] mt-0.5"></i>
+                        <div>
+                            <div class="font-bold text-white">باقات متنوعة</div>
+                            <div class="text-[#8d96a5] mt-0.5">اختر الباقة التي تناسب احتياجك ونوع الفحص المطلوب.</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- نموذج الحجز -->
+            <section class="lg:col-span-8 apex-panel rounded-3xl p-6 sm:p-9 space-y-6">
+                <div class="border-b border-[#282e3b] pb-4">
+                    <h1 class="text-2xl font-black text-white">نموذج حجز موعد فحص جديد</h1>
+                    <p class="text-xs text-[#9aa2b1] mt-1">يرجى تعبئة البيانات التالية بدقة</p>
+                </div>
+
+                <form id="bookingForm" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-[#cbd5e1] mb-1.5 font-bold">الاسم الكامل</label>
+                            <input type="text" id="bName" required class="w-full apex-field rounded-xl px-4 py-3 text-sm" placeholder="الاسم الكريم">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-[#cbd5e1] mb-1.5 font-bold">رقم الجوال</label>
+                            <input type="text" id="bPhone" required class="w-full apex-field rounded-xl px-4 py-3 text-sm" placeholder="05xxxxxxxx">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-[#cbd5e1] mb-1.5 font-bold">نوع المركبة والموديل</label>
+                            <input type="text" id="bCar" required class="w-full apex-field rounded-xl px-4 py-3 text-sm" placeholder="مثال: جينيسيس G80 2024">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-[#cbd5e1] mb-1.5 font-bold">باقة الفحص</label>
+                            <select id="bPackage" class="w-full apex-field rounded-xl px-4 py-3 text-sm"></select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-[#cbd5e1] mb-1.5 font-bold">تاريخ الموعد</label>
+                            <input type="date" id="bDate" required class="w-full apex-field rounded-xl px-4 py-3 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-[#cbd5e1] mb-1.5 font-bold">الفترة الزمنية</label>
+                            <select id="bTime" class="w-full apex-field rounded-xl px-4 py-3 text-sm">
+                                <option value="09:00 ص - 09:30 ص">من 9:00 إلى 9:30 صباحاً</option>
+                                <option value="09:30 ص - 10:00 ص">من 9:30 إلى 10:00 صباحاً</option>
+                                <option value="10:00 ص - 10:30 ص">من 10:00 إلى 10:30 صباحاً</option>
+                                <option value="10:30 ص - 11:00 ص">من 10:30 إلى 11:00 صباحاً</option>
+                                <option value="04:00 م - 04:30 م">من 4:00 إلى 4:30 عصراً</option>
+                                <option value="04:30 م - 05:00 م">من 4:30 إلى 5:00 عصراً</option>
+                                <option value="05:00 م - 05:30 م">من 5:00 إلى 5:30 عصراً</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full apex-gradient-btn font-extrabold py-4 rounded-xl text-sm mt-2 inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check"></i>
+                        <span>تأكيد الموعد والإرسال عبر الواتساب</span>
+                    </button>
+                </form>
+
+                <div id="bookingResultBox" class="hidden p-5 rounded-2xl bg-[#11141a] border border-[#ff6b1a]/40 space-y-3">
+                    <p class="text-xs font-extrabold text-[#ff7a2e]">تم حفظ بيانات الموعد بنجاح. يمكنك نسخ رابط المرجع التالي:</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="bookingLinkInput" readonly class="w-full bg-[#0b0d10] border border-[#2b313e] rounded-xl px-3 py-2 text-xs text-[#ff8542] font-mono">
+                        <button type="button" onclick="copyBookingLink()" class="bg-[#232833] hover:bg-[#ff6b1a] text-white px-4 py-2 rounded-xl text-xs font-bold transition shrink-0">نسخ الرابط</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-[#0b0d10] border-t border-[#222732] py-6 px-6 text-center text-xs text-[#6d7685]">
+        <p>© 2026 <span class="apex-display text-[#b6becb] font-bold">APEX AUTO</span> — جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        async function loadBookingPackages() {
+            const select = document.getElementById('bPackage');
+            try {
+                const res = await fetch('api.php?action=get_packages&v=' + Date.now());
+                const packages = await res.json();
+                select.innerHTML = '';
+                packages.forEach(pkg => {
+                    select.innerHTML += `<option value="${pkg.title} (${pkg.price})">${pkg.title} - ${pkg.price}</option>`;
+                });
+            } catch (e) {}
+        }
+
+        window.onload = function() { loadBookingPackages(); };
+
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('bName').value.trim();
+            const phone = document.getElementById('bPhone').value.trim();
+            const car = document.getElementById('bCar').value.trim();
+            const pkg = document.getElementById('bPackage').value;
+            const date = document.getElementById('bDate').value;
+            const time = document.getElementById('bTime').value;
+
+            const bookingCode = "APEX-" + Math.floor(1000 + Math.random() * 9000);
+
+            await fetch('api.php?action=save_booking', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code: bookingCode, name, phone, car, pkg, date, time })
+            });
+
+            const currentUrl = window.location.href.split('?')[0];
+            document.getElementById('bookingLinkInput').value = `${currentUrl}?booking=${bookingCode}`;
+            document.getElementById('bookingResultBox').style.display = 'block';
+
+            const msg = `مرحباً مركز APEX AUTO، تم تسجيل حجز موعد جديد:%0a- رمز الحجز: ${bookingCode}%0a- الاسم: ${name}%0a- الجوال: ${phone}%0a- المركبة: ${car}%0a- الباقة: ${pkg}%0a- التاريخ: ${date}%0a- الوقت: ${time}`;
+            window.open(`https://wa.me/966599878570?text=${msg}`, '_blank');
+        });
+
+        function copyBookingLink() {
+            const input = document.getElementById('bookingLinkInput');
+            input.select();
+            navigator.clipboard.writeText(input.value);
+            alert('تم نسخ الرابط بنجاح!');
+        }
+    </script>
+</body>
+</html>

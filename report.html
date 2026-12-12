@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استعلام عن تقرير الفحص | APEX AUTO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Chakra+Petch:wght@600;700&display=swap');
+        :root {
+            --bg-obsidian: #101216;
+            --border-steel: #2c323e;
+            --accent-orange: #ff6b1a;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-obsidian);
+            color: #f4f5f7;
+            background-image: linear-gradient(180deg, rgba(255, 107, 26, 0.05) 0%, rgba(16, 18, 22, 0) 30%);
+        }
+        .apex-display { font-family: 'Chakra Petch', 'Cairo', sans-serif; letter-spacing: 0.05em; }
+        .apex-gradient-btn {
+            background: linear-gradient(135deg, #ff7a2e 0%, #e65100 100%);
+            color: #ffffff;
+            box-shadow: 0 10px 25px -6px rgba(255, 107, 26, 0.4);
+            transition: all 0.25s ease;
+        }
+        .apex-gradient-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+        .apex-panel { background: linear-gradient(165deg, #1a1e26 0%, #13161c 100%); border: 1px solid var(--border-steel); }
+        .apex-field {
+            background-color: #101318;
+            border: 1px solid #2a303c;
+            color: #ffffff;
+            transition: border-color 0.25s ease;
+        }
+        .apex-field:focus { outline: none; border-color: var(--accent-orange); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <header class="sticky top-0 z-50 bg-[#101216]/90 backdrop-blur-xl border-b border-[#262b35]">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl apex-gradient-btn flex items-center justify-center text-white text-lg font-black">
+                    <i class="fa-solid fa-gauge-high"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-lg font-black apex-display text-white">APEX <span class="text-[#ff6b1a]">AUTO</span></span>
+                    <span class="block text-[11px] text-[#9aa2b1]">بوابة التقارير</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-4 text-xs font-bold">
+                <a href="index.html" class="text-[#cbd5e1] hover:text-[#ff7a2e] transition">الرئيسية</a>
+                <a href="booking.html" class="text-[#cbd5e1] hover:text-[#ff7a2e] transition">حجز موعد</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 flex-grow w-full space-y-6">
+        <div class="apex-panel rounded-3xl p-7 sm:p-10 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#282e3b] pb-5">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold text-[#ff7a2e]">الوصول السريع للتقارير</span>
+                    <h1 class="text-2xl font-black text-white">استعلام عن تقرير الفحص</h1>
+                    <p class="text-xs text-[#9aa2b1]">أدخل رقم الجوال المسجل لاستعراض التقارير المعتمدة لمركبتك</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-[#222732] border border-[#323948] text-[#ff7a2e] flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" id="searchPhoneInput" placeholder="أدخل رقم الجوال (مثال: 05xxxxxxxx)" class="flex-grow apex-field rounded-xl px-4 py-3.5 text-sm">
+                <button type="button" onclick="searchReports()" class="apex-gradient-btn font-extrabold px-7 py-3.5 rounded-xl text-sm inline-flex items-center justify-center gap-2 shrink-0">
+                    <i class="fa-solid fa-search"></i>
+                    <span>بحث عن التقرير</span>
+                </button>
+            </div>
+
+            <div id="reportsResultContainer" class="space-y-4 pt-2"></div>
+        </div>
+    </main>
+
+    <footer class="bg-[#0b0d10] border-t border-[#222732] py-6 px-6 text-center text-xs text-[#6d7685]">
+        <p>© 2026 <span class="apex-display text-[#b6becb] font-bold">APEX AUTO</span> — جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        async function searchReports() {
+            const phone = document.getElementById('searchPhoneInput').value.trim();
+            const container = document.getElementById('reportsResultContainer');
+            container.innerHTML = '';
+
+            if (!phone) {
+                alert('الرجاء إدخال رقم الجوال للبحث');
+                return;
+            }
+
+            container.innerHTML = `<div class="p-4 rounded-2xl bg-[#11141a] border border-[#262c38] text-xs text-[#9aa2b1] text-center"><i class="fa-solid fa-spinner fa-spin text-[#ff6b1a] ml-1.5"></i> جاري البحث...</div>`;
+
+            try {
+                const res = await fetch(`api.php?action=search_by_phone&phone=${encodeURIComponent(phone)}&v=${Date.now()}`);
+                const matched = await res.json();
+                container.innerHTML = '';
+
+                if (!Array.isArray(matched) || matched.length === 0) {
+                    container.innerHTML = `<div class="p-4 rounded-2xl bg-[#1a1512] border border-[#ff6b1a]/30 text-xs text-[#ff965a] text-center font-bold">لا توجد تقارير مسجلة بهذا الرقم حالياً.</div>`;
+                    return;
+                }
+
+                matched.forEach((rep) => {
+                    const baseUrl = window.location.href.split('?')[0].replace(/report\.(html|php)$/i, '');
+                    const reportUrl = `${baseUrl}view-report.html?id=${encodeURIComponent(rep.id)}`;
+
+                    container.innerHTML += `
+                        <div class="bg-[#12151b] border border-[#2b313e] hover:border-[#ff6b1a]/60 rounded-2xl p-5 space-y-4 transition">
+                            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-[#222732] pb-3">
+                                <span class="text-sm font-black text-white">${rep.car}</span>
+                                <span class="text-xs font-mono text-[#9aa2b1] bg-[#1a1e26] px-3 py-1 rounded-lg border border-[#2a303c]">${rep.date}</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                                <div class="bg-[#171b22] p-3 rounded-xl border border-[#242934]">
+                                    <span class="text-[#8d96a5] block text-[11px]">العميل</span>
+                                    <span class="text-white font-bold">${rep.customerName || '-'}</span>
+                                </div>
+                                <div class="bg-[#171b22] p-3 rounded-xl border border-[#242934]">
+                                    <span class="text-[#8d96a5] block text-[11px]">رقم اللوحة</span>
+                                    <span class="text-white font-bold">${rep.plateNumber || '-'}</span>
+                                </div>
+                                <div class="bg-[#171b22] p-3 rounded-xl border border-[#242934]">
+                                    <span class="text-[#8d96a5] block text-[11px]">الباقة</span>
+                                    <span class="text-white font-bold">${rep.pkg || '-'}</span>
+                                </div>
+                                <div class="bg-[#171b22] p-3 rounded-xl border border-[#242934]">
+                                    <span class="text-[#8d96a5] block text-[11px]">الحالة</span>
+                                    <span class="text-[#ff7a2e] font-bold">${rep.result || '-'}</span>
+                                </div>
+                            </div>
+
+                            <div class="text-xs text-[#b8c0ce] bg-[#171b22] p-3.5 rounded-xl border border-[#242934]">
+                                <strong class="text-[#ff7a2e]">ملاحظات الفحص:</strong> ${rep.notes || 'لا توجد ملاحظات إضافية.'}
+                            </div>
+
+                            <a href="${reportUrl}" target="_blank" class="w-full apex-gradient-btn py-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2">
+                                <span>عرض التقرير الكامل</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    `;
+                });
+            } catch (e) {
+                container.innerHTML = `<div class="p-4 rounded-2xl bg-rose-950/30 border border-rose-500/30 text-xs text-rose-300 text-center">تعذر إتمام البحث، يرجى المحاولة لاحقاً.</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

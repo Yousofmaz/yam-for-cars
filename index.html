@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX AUTO | الفحص الهندسي المتكامل للسيارات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Chakra+Petch:wght@600;700&display=swap');
+
+        :root {
+            --bg-obsidian: #101216;
+            --bg-slate: #171a20;
+            --bg-elevated: #1f242d;
+            --border-steel: #2c323e;
+            --accent-orange: #ff6b1a;
+            --accent-ember: #e04e00;
+            --text-main: #f4f5f7;
+            --text-muted: #9aa2b1;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-obsidian);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image:
+                linear-gradient(180deg, rgba(255, 107, 26, 0.06) 0%, rgba(16, 18, 22, 0) 32%),
+                repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 80px);
+        }
+
+        .apex-display {
+            font-family: 'Chakra Petch', 'Cairo', sans-serif;
+            letter-spacing: 0.06em;
+        }
+
+        .apex-gradient-btn {
+            background: linear-gradient(135deg, #ff7a2e 0%, #e65100 100%);
+            color: #ffffff;
+            box-shadow: 0 10px 25px -6px rgba(255, 107, 26, 0.45);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .apex-gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px -6px rgba(255, 107, 26, 0.6);
+            filter: brightness(1.06);
+        }
+
+        .apex-ghost-btn {
+            background: rgba(31, 36, 45, 0.75);
+            border: 1px solid var(--border-steel);
+            color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+
+        .apex-ghost-btn:hover {
+            border-color: var(--accent-orange);
+            color: #ff8c4b;
+            background: rgba(255, 107, 26, 0.08);
+        }
+
+        /* روابط فخمة بخط سفلي متحرك */
+        .nav-link-fancy {
+            position: relative;
+            padding: 0.45rem 0.25rem;
+            color: #cbd5e1;
+            font-weight: 700;
+            transition: color 0.25s ease;
+        }
+        .nav-link-fancy::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, #ff6b1a, #ffa26b);
+            transition: width 0.3s ease;
+        }
+        .nav-link-fancy:hover, .nav-link-fancy.active {
+            color: #ff7a2e;
+        }
+        .nav-link-fancy:hover::after, .nav-link-fancy.active::after {
+            width: 100%;
+        }
+
+        .apex-panel {
+            background: linear-gradient(165deg, #1a1e26 0%, #13161c 100%);
+            border: 1px solid var(--border-steel);
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .apex-panel:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 107, 26, 0.55);
+            box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.75);
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            width: 100%;
+            cursor: grab;
+            user-select: none;
+            position: relative;
+            direction: ltr;
+            touch-action: pan-y;
+        }
+        .marquee-container:active { cursor: grabbing; }
+        .marquee-content { display: flex; width: max-content; will-change: transform; }
+        .marquee-track { display: flex; gap: 1.5rem; padding-right: 1.5rem; flex-shrink: 0; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- هيدر عصري مقسّم -->
+    <header class="sticky top-0 z-50 bg-[#101216]/90 backdrop-blur-xl border-b border-[#262b35]">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+            <a href="index.html" class="flex items-center gap-3.5 group">
+                <div class="w-12 h-12 rounded-xl apex-gradient-btn flex items-center justify-center text-white text-xl font-black">
+                    <i class="fa-solid fa-gauge-high"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-xl font-black apex-display text-white">APEX <span class="text-[#ff6b1a]">AUTO</span></span>
+                    <span class="block text-[11px] text-[#9aa2b1] font-semibold">مركز الفحص الهندسي المعتمد</span>
+                </div>
+            </a>
+
+            <nav class="flex items-center gap-6 text-xs sm:text-sm">
+                <a href="index.html" class="nav-link-fancy active">الرئيسية</a>
+                <a href="booking.html" class="nav-link-fancy">حجز موعد</a>
+                <a href="report.html" class="nav-link-fancy">استعلام التقرير</a>
+            </nav>
+
+            <a href="booking.html" class="apex-gradient-btn text-xs font-extrabold px-5 py-3 rounded-xl inline-flex items-center gap-2">
+                <span>احجز فحصك</span>
+                <i class="fa-solid fa-arrow-left text-[11px]"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex-grow w-full space-y-14">
+
+        <!-- واجهة افتتاحية بتقسيم متوازن -->
+        <section class="apex-panel rounded-3xl p-7 sm:p-11 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-72 h-72 bg-[#ff6b1a]/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div class="lg:col-span-7 space-y-5 text-right">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#242934] border border-[#343b4a] text-xs font-bold text-[#ff8542]">
+                        <span class="w-2 h-2 rounded-full bg-[#ff6b1a]"></span>
+                        <span>فحص هندسي شامل بتقارير رقمية موثقة</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-black text-white leading-[1.2]">
+                        دقة متناهية في فحص سيارتك مع <span class="text-[#ff6b1a] apex-display">APEX AUTO</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-[#a6aebd] leading-relaxed max-w-2xl">
+                        نمنحك صورة واضحة ومحايدة عن حالة المركبة من خلال تشخيص إلكتروني متقدم، وفحص ميكانيكي وهيكلي دقيق، وتحديد مواقع الرش والمعجون بدقة عالية قبل إتمام قرار الشراء.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3.5 pt-2">
+                        <a href="booking.html" class="apex-gradient-btn font-extrabold px-7 py-3.5 rounded-xl text-sm inline-flex items-center gap-2.5">
+                            <i class="fa-solid fa-calendar-plus"></i>
+                            <span>حجز موعد فحص</span>
+                        </a>
+                        <a href="report.html" class="apex-ghost-btn font-bold px-7 py-3.5 rounded-xl text-sm inline-flex items-center gap-2.5">
+                            <i class="fa-solid fa-file-magnifying-glass text-[#ff6b1a]"></i>
+                            <span>البحث عن تقرير برقم الجوال</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بطاقة مواصفات جانبية -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+                    <div class="bg-[#12151b] border border-[#2a303c] rounded-2xl p-5 space-y-2">
+                        <i class="fa-solid fa-microchip text-[#ff6b1a] text-lg"></i>
+                        <div class="text-lg font-black text-white">تشخيص رقمي</div>
+                        <p class="text-xs text-[#8d96a5]">قراءة أعطال وحساسات الأنظمة والوحدات الإلكترونية.</p>
+                    </div>
+                    <div class="bg-[#12151b] border border-[#2a303c] rounded-2xl p-5 space-y-2">
+                        <i class="fa-solid fa-car-side text-[#ff6b1a] text-lg"></i>
+                        <div class="text-lg font-black text-white">مخطط بودي</div>
+                        <p class="text-xs text-[#8d96a5]">تحديد دقيق للرش التجميلي ونسب المعجون على الهيكل.</p>
+                    </div>
+                    <div class="bg-[#12151b] border border-[#2a303c] rounded-2xl p-5 space-y-2">
+                        <i class="fa-solid fa-gears text-[#ff6b1a] text-lg"></i>
+                        <div class="text-lg font-black text-white">ميكانيكا وتحتية</div>
+                        <p class="text-xs text-[#8d96a5]">فحص المحرك، القير، التعليق، الشاصي، وأجزاء السلامة.</p>
+                    </div>
+                    <div class="bg-[#12151b] border border-[#2a303c] rounded-2xl p-5 space-y-2">
+                        <i class="fa-solid fa-file-pdf text-[#ff6b1a] text-lg"></i>
+                        <div class="text-lg font-black text-white">تقرير فوري</div>
+                        <p class="text-xs text-[#8d96a5]">رابط مباشر وقابل للطباعة والمشاركة عبر الواتساب.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- شريط العروض والإعلانات -->
+        <section id="indexAdsSection" class="hidden apex-panel rounded-3xl p-6 sm:p-8 overflow-hidden">
+            <div class="flex items-center justify-between border-b border-[#292f3b] pb-4 mb-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-[#ff6b1a]/15 text-[#ff6b1a] flex items-center justify-center">
+                        <i class="fa-solid fa-bullhorn text-sm"></i>
+                    </span>
+                    <h2 class="text-lg font-black text-white">العروض والخدمات المميزة</h2>
+                </div>
+                <span class="text-[11px] text-[#9aa2b1] font-semibold">اسحب يميناً أو يساراً للتصفح</span>
+            </div>
+
+            <div class="marquee-container py-2" id="adsScrollContainer">
+                <div id="marqueeAdsContainer" class="marquee-content"></div>
+            </div>
+        </section>
+
+        <!-- مسارات الفحص -->
+        <section class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#242934] pb-4">
+                <div>
+                    <span class="text-xs font-bold text-[#ff6b1a]">منهجية العمل</span>
+                    <h2 class="text-2xl font-black text-white mt-0.5">محاور الفحص الأساسية</h2>
+                </div>
+                <p class="text-xs text-[#9aa2b1]">تغطية شاملة لأهم أنظمة المركبة وفق معايير واضحة</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="apex-panel rounded-2xl overflow-hidden flex flex-col">
+                    <div class="h-48 bg-[#0e1014] relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80" alt="فحص الأنظمة والكمبيوتر" class="w-full h-full object-cover opacity-80 hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-3">
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-bold text-[#ff7a2e] apex-display">01 / ELECTRONICS</span>
+                            <h3 class="text-lg font-extrabold text-white">فحص الكمبيوتر والأنظمة</h3>
+                            <p class="text-xs text-[#9aa2b1] leading-relaxed">كشف الأكواد المسجلة والفعالة وفحص قراءات الحساسات والوحدات الإلكترونية بدقة.</p>
+                        </div>
+                        <a href="booking.html" class="text-xs font-bold text-[#ff7a2e] hover:text-[#ffa26b] inline-flex items-center gap-1.5 pt-1">
+                            <span>احجز فحص الكمبيوتر</span>
+                            <i class="fa-solid fa-angle-left"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="apex-panel rounded-2xl overflow-hidden flex flex-col">
+                    <div class="h-48 bg-[#0e1014] relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80" alt="فحص المحرك وناقل الحركة" class="w-full h-full object-cover opacity-80 hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-3">
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-bold text-[#ff7a2e] apex-display">02 / POWERTRAIN</span>
+                            <h3 class="text-lg font-extrabold text-white">فحص المحرك والقير والميكانيكا</h3>
+                            <p class="text-xs text-[#9aa2b1] leading-relaxed">تقييم أداء المحرك وناقل الحركة ونظام التعليق والأذرعة والمساعدات والقطع التحتية.</p>
+                        </div>
+                        <a href="booking.html" class="text-xs font-bold text-[#ff7a2e] hover:text-[#ffa26b] inline-flex items-center gap-1.5 pt-1">
+                            <span>احجز الفحص الشامل</span>
+                            <i class="fa-solid fa-angle-left"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="apex-panel rounded-2xl overflow-hidden flex flex-col">
+                    <div class="h-48 bg-[#0e1014] relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&q=80" alt="فحص الهيكل والبودي والشاصي" class="w-full h-full object-cover opacity-80 hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-3">
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-bold text-[#ff7a2e] apex-display">03 / CHASSIS & PAINT</span>
+                            <h3 class="text-lg font-extrabold text-white">فحص الشاصي والبودي والدهان</h3>
+                            <p class="text-xs text-[#9aa2b1] leading-relaxed">تحديد مناطق الرش والمعجون وتوثيقها على مخطط تفاعلي مع فحص سلامة الشاصي.</p>
+                        </div>
+                        <a href="report.html" class="text-xs font-bold text-[#ff7a2e] hover:text-[#ffa26b] inline-flex items-center gap-1.5 pt-1">
+                            <span>استعرض نموذج تقرير</span>
+                            <i class="fa-solid fa-angle-left"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- شريط تواصل مباشر -->
+        <section class="apex-panel rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border-r-4 border-r-[#ff6b1a]">
+            <div class="space-y-1 text-center md:text-right">
+                <h3 class="text-xl font-black text-white">تحتاج مساعدة في اختيار الباقة المناسبة؟</h3>
+                <p class="text-xs sm:text-sm text-[#9aa2b1]">تواصل مباشرة مع فريق <span class="apex-display text-[#ff7a2e] font-bold">APEX AUTO</span> عبر الواتساب لأي استفسار أو تنسيق موعد.</p>
+            </div>
+            <a href="https://wa.me/966599878570" target="_blank" class="apex-gradient-btn font-extrabold px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2.5 shrink-0">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>واتساب المركز: 0599878570</span>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- نافذة تفاصيل الإعلان -->
+    <div id="adModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="apex-panel rounded-3xl max-w-lg w-full p-7 space-y-5 relative text-right border-[#ff6b1a]/50">
+            <button type="button" onclick="closeAdModal()" class="absolute left-5 top-5 w-9 h-9 rounded-xl bg-[#252a34] hover:bg-[#ff6b1a] text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="border-b border-[#292f3b] pb-3 pl-10">
+                <span class="text-[11px] font-bold text-[#ff7a2e] block">تفاصيل العرض</span>
+                <h3 id="modalAdTitle" class="text-xl font-black text-white mt-0.5"></h3>
+            </div>
+            <div id="modalAdImgContainer" class="hidden rounded-2xl overflow-hidden border border-[#2d3442] bg-[#0f1115] p-2">
+                <img id="modalAdImg" src="" alt="صورة العرض" class="max-h-64 w-full object-contain rounded-xl mx-auto">
+            </div>
+            <p id="modalAdText" class="text-sm text-[#c4ccd9] leading-relaxed bg-[#12151b] p-4 rounded-2xl border border-[#262c38]"></p>
+            <div class="flex items-center justify-between pt-2">
+                <span id="modalAdPrice" class="text-base font-black text-[#ff7a2e]"></span>
+                <button type="button" onclick="closeAdModal()" class="apex-ghost-btn px-5 py-2.5 rounded-xl text-xs font-bold">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- فوتر بهيكلة متعددة الأعمدة -->
+    <footer class="bg-[#0b0d10] border-t border-[#222732] pt-12 pb-8 px-6 mt-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-[#1c2029]">
+            <div class="md:col-span-2 space-y-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl apex-gradient-btn flex items-center justify-center text-white font-black">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <span class="text-lg font-black apex-display text-white">APEX <span class="text-[#ff6b1a]">AUTO</span></span>
+                </div>
+                <p class="text-xs text-[#8d96a5] leading-relaxed max-w-md">
+                    مركز متخصص في فحص المركبات وتوثيق حالتها الفنية والهيكلية بأسلوب احترافي شفاف يضع مصلحة العميل في المقام الأول.
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">روابط الموقع</h4>
+                <ul class="space-y-2 text-xs text-[#9aa2b1]">
+                    <li><a href="index.html" class="hover:text-[#ff7a2e] transition inline-flex items-center gap-1.5"><i class="fa-solid fa-minus text-[9px] text-[#ff6b1a]"></i> الصفحة الرئيسية</a></li>
+                    <li><a href="booking.html" class="hover:text-[#ff7a2e] transition inline-flex items-center gap-1.5"><i class="fa-solid fa-minus text-[9px] text-[#ff6b1a]"></i> حجز موعد فحص</a></li>
+                    <li><a href="report.html" class="hover:text-[#ff7a2e] transition inline-flex items-center gap-1.5"><i class="fa-solid fa-minus text-[9px] text-[#ff6b1a]"></i> استعلام تقرير الفحص</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">قنوات التواصل</h4>
+                <div class="space-y-2 text-xs text-[#9aa2b1]">
+                    <p class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-[#ff6b1a]"></i> <span>0599878570</span></p>
+                    <p class="flex items-center gap-2"><i class="fa-solid fa-phone text-[#ff6b1a]"></i> <span>0599878570</span></p>
+                    <p class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-[#ff6b1a]"></i> <span>المملكة العربية السعودية</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] text-[#6d7685]">
+            <p>© 2026 <span class="apex-display text-[#b6becb] font-bold">APEX AUTO</span>. جميع الحقوق محفوظة.</p>
+            <p>فحص هندسي • تقارير رقمية • موثوقية عالية</p>
+        </div>
+    </footer>
+
+    <script>
+        let adsGlobalData = [];
+        let hasDragged = false;
+
+        window.onload = async function() {
+            try {
+                const res = await fetch('api.php?action=get_ads&v=' + Date.now());
+                const ads = await res.json();
+                if (Array.isArray(ads) && ads.length > 0) {
+                    adsGlobalData = ads;
+                    const section = document.getElementById('indexAdsSection');
+                    const container = document.getElementById('adsScrollContainer');
+                    const content = document.getElementById('marqueeAdsContainer');
+
+                    section.style.display = 'block';
+                    content.innerHTML = '';
+
+                    let oneSetHtml = '';
+                    ads.forEach((ad, idx) => {
+                        const imgTag = ad.image
+                            ? `<img src="${ad.image}" class="w-36 h-36 rounded-xl object-cover border border-[#343b4a] pointer-events-none">`
+                            : `<div class="w-36 h-36 rounded-xl bg-[#14171d] border border-[#292f3b] flex items-center justify-center text-[#ff6b1a] text-2xl"><i class="fa-solid fa-tag"></i></div>`;
+
+                        oneSetHtml += `
+                            <div dir="rtl" onclick="handleAdClick(${idx})" class="flex flex-col items-center text-center space-y-3 bg-[#13161c] hover:bg-[#191d25] p-5 rounded-2xl border border-[#2a303c] hover:border-[#ff6b1a]/60 min-w-[270px] max-w-[290px] cursor-pointer transition flex-shrink-0">
+                                <span class="text-white font-extrabold text-sm line-clamp-1">${ad.title}</span>
+                                ${imgTag}
+                                ${ad.price ? `<span class="apex-gradient-btn px-4 py-1 rounded-lg text-xs font-bold">${ad.price}</span>` : ''}
+                            </div>
+                        `;
+                    });
+
+                    const track1 = document.createElement('div');
+                    track1.className = 'marquee-track';
+                    track1.innerHTML = oneSetHtml;
+                    content.appendChild(track1);
+
+                    const singleSetWidth = track1.offsetWidth;
+                    const repeatCount = Math.max(1, Math.ceil(container.clientWidth / Math.max(1, singleSetWidth)) + 1);
+                    track1.innerHTML = oneSetHtml.repeat(repeatCount);
+
+                    const track2 = document.createElement('div');
+                    track2.className = 'marquee-track';
+                    track2.innerHTML = track1.innerHTML;
+                    content.appendChild(track2);
+
+                    startInfiniteMarquee(container, content, track1);
+                }
+            } catch (e) {}
+        };
+
+        function startInfiniteMarquee(container, content, track1) {
+            let loopWidth = track1.offsetWidth;
+            let currentX = 0;
+            const speedPxPerSec = 38;
+            let isDragging = false;
+            let startX = 0;
+            let lastX = 0;
+            let lastTime = performance.now();
+
+            function normalizeX(val) {
+                if (loopWidth <= 0) return 0;
+                val = val % loopWidth;
+                if (val > 0) val -= loopWidth;
+                return val;
+            }
+
+            window.addEventListener('resize', () => {
+                loopWidth = track1.offsetWidth;
+                currentX = normalizeX(currentX);
+            });
+
+            container.addEventListener('dragstart', (e) => e.preventDefault());
+            container.addEventListener('pointerdown', (e) => {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                isDragging = true;
+                hasDragged = false;
+                startX = e.clientX;
+                lastX = e.clientX;
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - lastX;
+                if (Math.abs(e.clientX - startX) > 6) hasDragged = true;
+                currentX = normalizeX(currentX + dx);
+                lastX = e.clientX;
+                content.style.transform = `translate3d(${currentX}px, 0, 0)`;
+            });
+
+            function endDrag() {
+                if (!isDragging) return;
+                isDragging = false;
+                setTimeout(() => { hasDragged = false; }, 50);
+            }
+
+            window.addEventListener('pointerup', endDrag);
+            window.addEventListener('pointercancel', endDrag);
+
+            function animate(now) {
+                const dt = Math.min((now - lastTime) / 1000, 0.1);
+                lastTime = now;
+                if (!isDragging) {
+                    currentX = normalizeX(currentX - speedPxPerSec * dt);
+                    content.style.transform = `translate3d(${currentX}px, 0, 0)`;
+                }
+                requestAnimationFrame(animate);
+            }
+            requestAnimationFrame(animate);
+        }
+
+        function handleAdClick(idx) {
+            if (hasDragged) return;
+            const ad = adsGlobalData[idx];
+            if (!ad) return;
+            if (ad.link && ad.link.trim() !== "") {
+                window.open(ad.link, '_blank');
+            } else {
+                openAdModal(idx);
+            }
+        }
+
+        function openAdModal(idx) {
+            const ad = adsGlobalData[idx];
+            if (!ad) return;
+            document.getElementById('modalAdTitle').innerText = ad.title;
+            document.getElementById('modalAdText').innerText = ad.text || "لا توجد تفاصيل إضافية مسجلة لهذا العرض.";
+            document.getElementById('modalAdPrice').innerText = ad.price ? "السعر: " + ad.price : "";
+            if (ad.image) {
+                document.getElementById('modalAdImg').src = ad.image;
+                document.getElementById('modalAdImgContainer').style.display = 'block';
+            } else {
+                document.getElementById('modalAdImgContainer').style.display = 'none';
+            }
+            document.getElementById('adModal').style.display = 'flex';
+        }
+
+        function closeAdModal() {
+            document.getElementById('adModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
